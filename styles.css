@@ -936,6 +936,7 @@ a.work-visual:hover { filter: brightness(1.08); }
   background: #090b10;
   overflow: hidden;
   text-align: left;
+  text-decoration: none;
 }
 .showcase-preview-portrait { background: radial-gradient(circle at 50% 44%, #202730, #090b10 70%); }
 .showcase-preview img {

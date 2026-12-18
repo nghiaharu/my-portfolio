@@ -266,10 +266,10 @@ const compactCopy = {
       ".showcase-card:nth-child(2) .showcase-copy h3": "InnoSupps Product Commercial",
       ".showcase-card:nth-child(2) .showcase-copy p": "Product visuals · AI video · editing",
       ".showcase-card:nth-child(2) .showcase-copy a": "Full film ↗",
-      ".showcase-card:nth-child(3) .showcase-category": "Campaign editing",
-      ".showcase-card:nth-child(3) .showcase-copy h3": "Bitget Pay Campaign",
-      ".showcase-card:nth-child(3) .showcase-copy p": "Social video · pacing · finishing",
-      ".showcase-card:nth-child(3) .showcase-copy a": "Full film ↗",
+      ".showcase-card:nth-child(3) .showcase-category": "Top 2 · ElevenLabs contest",
+      ".showcase-card:nth-child(3) .showcase-copy h3": "ElevenLabs Christmas Music",
+      ".showcase-card:nth-child(3) .showcase-copy p": "AI music video · storytelling · Top 2",
+      ".showcase-card:nth-child(3) .showcase-copy a": "View on X ↗",
       ".showcase-proof .kicker": "Published studio work",
       ".showcase-proof h3": "Studio AIM · FOOH",
       ".showcase-proof p": "Produced assigned shots from the studio's brief, with revisions and final delivery.",
@@ -316,10 +316,10 @@ const compactCopy = {
       ".showcase-card:nth-child(2) .showcase-copy h3": "Quảng cáo sản phẩm InnoSupps",
       ".showcase-card:nth-child(2) .showcase-copy p": "Hình ảnh sản phẩm · AI video · dựng phim",
       ".showcase-card:nth-child(2) .showcase-copy a": "Xem đầy đủ ↗",
-      ".showcase-card:nth-child(3) .showcase-category": "Dựng video chiến dịch",
-      ".showcase-card:nth-child(3) .showcase-copy h3": "Chiến dịch Bitget Pay",
-      ".showcase-card:nth-child(3) .showcase-copy p": "Video social · nhịp dựng · hoàn thiện",
-      ".showcase-card:nth-child(3) .showcase-copy a": "Xem đầy đủ ↗",
+      ".showcase-card:nth-child(3) .showcase-category": "Top 2 · Cuộc thi ElevenLabs",
+      ".showcase-card:nth-child(3) .showcase-copy h3": "Nhạc Giáng sinh ElevenLabs",
+      ".showcase-card:nth-child(3) .showcase-copy p": "AI music video · kể chuyện · Top 2",
+      ".showcase-card:nth-child(3) .showcase-copy a": "Xem trên X ↗",
       ".showcase-proof .kicker": "Dự án studio đã xuất bản",
       ".showcase-proof h3": "Studio AIM · FOOH",
       ".showcase-proof p": "Thực hiện video theo brief của studio, chỉnh sửa và bàn giao final.",
@@ -416,10 +416,11 @@ document.querySelectorAll("[data-drive-preview]").forEach((button) => {
       window.open(viewerLink.href, "_blank", "noopener");
     }
   });
-  const poster = button.querySelector("img");
-  if (poster) poster.addEventListener("error", () => {
+});
+document.querySelectorAll(".showcase-preview img").forEach((poster) => {
+  poster.addEventListener("error", () => {
     poster.hidden = true;
-    button.classList.add("preview-image-missing");
+    poster.closest(".showcase-preview")?.classList.add("preview-image-missing");
   });
 });
 if (viewer) {
